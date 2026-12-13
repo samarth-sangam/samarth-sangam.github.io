@@ -55,7 +55,7 @@ skills:
     logo: spring-framework
     items: [REST, Security, Batch, JPA, OAuth2]
   - name: Go
-    logo: golang
+    faIcon: fa-brands fa-golang
     items: []
   - name: JavaScript
     faIcon: fab fa-js
