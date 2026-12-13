@@ -54,6 +54,9 @@ skills:
   - name: Spring Boot
     logo: spring-framework
     items: [REST, Security, Batch, JPA, OAuth2]
+  - name: Go
+    logo: golang
+    items: []
   - name: JavaScript
     faIcon: fab fa-js
     color: "#f0db4f"
@@ -102,22 +105,22 @@ experience:
   - company: Best Buy
     title: Senior Software Engineer
     period: Feb 2025 - Present
-    stack: [Java, Spring Boot, Azure, GraphQL, IBM MQ, GitHub Actions]
+    stack: [Java, Groovy, Python, Spring Boot, Azure, GraphQL, IBM MQ, Kafka, GitHub Actions, PostgreSQL, CosmosDB, Grafana]
     summary: Technical lead on customer-service and repair platforms, covering proactive customer notifications, compliance invoicing, the rebuild of in-store appointment scheduling, cloud cost reduction and security hardening.
   - company: Juniper Networks
     title: Software Engineer 3 / Software Engineer 2
     period: Nov 2021 - Jan 2025
-    stack: [Java, Spring Boot, Next.js, Jotai, SVN, Proxmox, SonarQube]
+    stack: [Java, Python, Shell, Perl, Spring Boot, Next.js, Jotai, SVN, Proxmox, MySQL, Gitlab CI]
     summary: Built developer-productivity and build-infrastructure tooling for Junos engineering, including a Java 8 to 21 upgrade, a one-click test and analysis portal, and build-failure triage; led a product initiative and mentored an intern.
   - company: Mahindra Comviva
     title: Senior Software Engineer / Software Engineer
     period: Sept 2019 - Oct 2021
-    stack: [React, PHP, Kubernetes, Grafana, Nagios, Ansible]
+    stack: [Java, Python, React, PHP, Kubernetes, Grafana, Nagios, Ansible, PostgreSQL, MySQL, Perl]
     summary: Full stack engineer on the OAM monitoring and alerting platform; led the jQuery to React migration, built ticketing integrations and Kubernetes deployments for Grafana.
   - company: Rakuten India
     title: Technical Intern
     period: Jan 2019 - Jun 2019
-    stack: [Spring Boot, MySQL NDB Cluster, ClusterJ, JMeter]
+    stack: [Spring Boot, MySQL NDB Cluster, ClusterJ, JMeter, Grafana]
     summary: Built a proof of concept migrating the Rakuten ID System database to MySQL Cluster (NDB).
   - company: BMS College of Engineering
     title: B.E. in Information Science and Engineering
