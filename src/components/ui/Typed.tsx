@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import Typed, { type TypedOptions } from "typed.js";
 
-// Options are read once on mount; the Typed instance is torn down on unmount.
 // Purely visual: callers must provide the text for screen readers.
 const TypedText = (options: TypedOptions) => {
   const el = useRef<HTMLSpanElement>(null);

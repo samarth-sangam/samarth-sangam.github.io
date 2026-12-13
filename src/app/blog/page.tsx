@@ -6,7 +6,6 @@ import { fetchMediumPosts } from "lib/medium.ts";
 
 export const metadata: Metadata = { title: "Blog" };
 
-// Runs at build time (static export): the Medium feed is baked into the HTML.
 const BlogPage = async () => {
   const { blog } = await getContent();
   if (!blog?.medium) return null;

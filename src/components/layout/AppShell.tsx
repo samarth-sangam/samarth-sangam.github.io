@@ -18,7 +18,6 @@ import type { Content } from "lib/types.ts";
 
 type Props = { content: Content; buildYear: number; children: ReactNode };
 
-// Chrome shared by every page: theme, header, footer and the ⌘K command palette.
 const AppShell = ({ content, buildYear, children }: Props) => {
   const [theme] = useState(() => buildTheme(content.site.theme));
   const [paletteOpen, setPaletteOpen] = useState(false);

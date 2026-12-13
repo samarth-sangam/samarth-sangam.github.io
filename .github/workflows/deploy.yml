@@ -3,7 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Weekly rebuild picks up new Medium posts and the current year.
   schedule:
     - cron: "0 3 1,15 * *"
   workflow_dispatch:

@@ -1,4 +1,3 @@
-# All portfolio content lives here. Edit, push to main, and the site rebuilds.
 # Any section left empty (or removed) is hidden from the page, nav and ⌘K palette.
 
 site:
@@ -124,10 +123,8 @@ experience:
     title: B.E. in Information Science and Engineering
     period: "2019"
 
-# Projects = the repos pinned on this GitHub profile, fetched at build time (needs GITHUB_TOKEN).
 github: samarth-sangam
 
-# Latest Medium posts are fetched at build time. Remove this block to hide the section.
 blog:
   medium: samarthsangam1
   limit: 5

@@ -12,7 +12,6 @@ import { Prompt } from "components/ui/Terminal";
 import type { NavPage } from "lib/navigation.ts";
 
 const OVERSCROLL_PX = 200;
-// Ignores trackpad momentum carried over from the previous page.
 const ARM_DELAY_MS = 500;
 
 // Paging back opens the previous page at its end, as if scrolling up into it.
@@ -20,7 +19,6 @@ let landAtBottom = false;
 const atTop = (el: HTMLElement) => el.scrollTop <= 0;
 const atBottom = (el: HTMLElement) => el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
 
-// Returns -1..1: how far the user has pulled past the top (negative) or bottom (positive) edge of `el`.
 const useOverscrollPaging = (el: HTMLElement | null, prev: string | undefined, next: string | undefined) => {
   const router = useRouter();
   const [pull, setPull] = useState(0);
@@ -121,8 +119,6 @@ const PageBar = ({ page, label, hint, up, pull }: { page: NavPage; label: string
   );
 };
 
-// The scrolling page body, framed by always-visible links to the neighbouring pages.
-// Scroll past the bottom for the next page, past the top for the previous one.
 const PageFlow = ({ prev, next, children }: { prev?: NavPage; next?: NavPage; children: ReactNode }) => {
   const [main, setMain] = useState<HTMLElement | null>(null);
   const pull = useOverscrollPaging(main, prev?.href, next?.href);

@@ -44,7 +44,6 @@ export const toProjects = (repos: Repo[]): Project[] =>
     url: https(repo.homepageUrl),
   }));
 
-// Pinned items are GraphQL-only, so a token is required: Actions provides GITHUB_TOKEN, locally the gh CLI's login is used.
 const githubToken = () => {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
   try {

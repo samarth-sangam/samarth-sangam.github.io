@@ -8,7 +8,6 @@ const tags = (xml: string, name: string): string[] =>
     ([, value = ""]) => decode(value.trim())
   );
 
-// ponytail: regex RSS parsing, fine for Medium's flat feed; swap for an XML parser if the source changes.
 export const parseFeed = (xml: string, limit = 5) =>
   [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
     .map(([, item = ""]) => ({
