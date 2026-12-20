@@ -126,7 +126,13 @@ experience:
     title: B.E. in Information Science and Engineering
     period: "2019"
 
-github: samarth-sangam
+# Every public, non-fork repo is shown, most recently pushed first, except those listed in exclude.
+# The PROJECTS_EXCLUDE environment variable (comma-separated), when set, replaces the exclude list.
+github:
+  user: samarth-sangam
+  exclude:
+    - samarth-sangam
+    - homebrew-tap
 
 blog:
   medium: samarthsangam1

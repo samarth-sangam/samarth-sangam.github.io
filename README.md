@@ -9,7 +9,7 @@ Built with Next.js (static export), React and MUI, and deployed to GitHub Pages.
 - **One-screen pages**: Home, About, Skills, Experience, Projects, Blog and Contact. Each page's content scrolls in place. Scroll past the top or bottom to move to the previous or next page.
 - **⌘K / Ctrl+K command palette** to jump to any page, project or link.
 - **Dark and light themes**, saved per visitor, with no flash on load.
-- **Projects** are the repos pinned on the GitHub profile, fetched at build time.
+- **Projects** are the public, non-fork repos of the GitHub profile, fetched at build time. Hide any of them with an exclude list.
 - **Blog** shows the latest Medium posts, fetched at build time.
 - **Accessible**: has a skip link, landmarks and visible keyboard focus, and respects reduced-motion settings. Checked with axe against WCAG 2.2 AA.
 
@@ -40,13 +40,18 @@ Edit [`content.yml`](content.yml), then push to `main`. Any section you leave em
 | `links`      | Social links (`linkedin`, `github`, `medium`, `email`, `website`) |
 | `skills`     | Skill cards: SVG logo from `src/assets/icons` or a Font Awesome icon |
 | `experience` | Career timeline, newest first                                 |
-| `github`     | GitHub username whose **pinned repos** become Projects        |
+| `github`     | GitHub `user` whose public repos become Projects, and repo names to `exclude` |
 | `blog`       | Medium username and number of posts                           |
 | `contact`    | Contact heading and message                                   |
 
 ### Projects and the GitHub token
 
-GitHub only exposes pinned repos through its GraphQL API, which requires a token. The token is used only during the build and is never included in the published site.
+Projects lists every public, non-fork repo owned by `github.user` (up to 100), most recently pushed first. To hide some, use either:
+
+- **A GitHub Actions variable**: in the repo's Settings → Secrets and variables → Actions → Variables, set `PROJECTS_EXCLUDE` to a comma-separated list such as `chat-app, homebrew-tap`, then run the deploy workflow. Locally, set it as an environment variable.
+- **`github.exclude` in `content.yml`**: used only when `PROJECTS_EXCLUDE` is not set. The two lists are not merged.
+
+The repos come from the GitHub GraphQL API, which requires a token. The token is used only during the build and is never included in the published site.
 
 - **CI** uses the workflow's built-in `GITHUB_TOKEN` (read-only).
 - **Locally**, the build uses your [GitHub CLI](https://cli.github.com) login (`gh auth login`), or a `GITHUB_TOKEN` environment variable if you set one.
@@ -71,7 +76,7 @@ src/lib/__tests__/       Unit tests (node:test)
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `main`. It runs `npm ci`, `npm run check` and `npm run build`, makes sure the token is not in `out/`, and then deploys `out/` to GitHub Pages. Each job gets only the permissions it needs.
 
-Pinned repos and Medium posts are fetched during the build. Pinning a repo or publishing a post shows up after the next deploy, which you can start manually from the Actions tab.
+Repos and Medium posts are fetched during the build. Creating a repo or publishing a post shows up after the next deploy, which you can start manually from the Actions tab.
 
 ## Tech stack
 

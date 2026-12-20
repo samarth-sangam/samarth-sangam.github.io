@@ -31,6 +31,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECTS_EXCLUDE: ${{ vars.PROJECTS_EXCLUDE }}
       - name: Ensure the token is not in the published site
         run: "! grep -rqF \"$GITHUB_TOKEN\" out"
         env:

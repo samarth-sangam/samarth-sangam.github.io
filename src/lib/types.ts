@@ -52,13 +52,18 @@ export interface Project {
   url?: string;
 }
 
+export interface GitHubSource {
+  user: string;
+  exclude?: string[];
+}
+
 export interface Content {
   site: Site;
   profile: Profile;
   links?: SiteLink[];
   skills?: Skill[];
   experience?: Role[];
-  github?: string;
+  github?: GitHubSource;
   projects?: Project[];
   blog?: { medium: string; limit?: number };
   contact?: { heading?: string; message?: string };
